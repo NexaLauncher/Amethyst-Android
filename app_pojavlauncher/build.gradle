@@ -122,8 +122,8 @@ android {
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.customDebug
-            resValue "string", "app_name", "Nexa Launcher (Debug)"
-            resValue "string", "app_short_name", "Nexa Launcher (Debug)"
+            resValue "string", "app_name", "NexaLauncher"
+            resValue "string", "app_short_name", "NexaLauncher"
             resValue 'string', 'application_package', 'com.nexa.launcher.debug'
             resValue 'string', 'storageProviderAuthorities', 'com.nexa.launcher.scoped.gamefolder.debug'
             resValue 'string', 'shareProviderAuthority', 'com.nexa.launcher.scoped.controlfolder.debug'
@@ -146,8 +146,8 @@ android {
             // defaultConfig already set
             // multiDexEnabled = true
             // debuggable = true
-            resValue "string", "app_name", "Nexa Launcher"
-            resValue "string", "app_short_name", "Nexa Launcher"
+            resValue "string", "app_name", "NexaLauncher"
+            resValue "string", "app_short_name", "NexaLauncher"
             resValue 'string', 'storageProviderAuthorities', 'com.nexa.launcher.scoped.gamefolder'
             resValue 'string', 'application_package', 'com.nexa.launcher'
         }
