@@ -31,6 +31,15 @@ jobs:
           branch: buildjre8
           name: jre8-pojav
 
+      # Telefony mają dziś procesory arm64, więc usuwamy środowiska dla innych typów (mniejszy plik APK).
+      - name: Keep only arm64 JRE 8
+        run: |
+          ls -la app_pojavlauncher/src/main/assets/components/jre/ || true
+          rm -f app_pojavlauncher/src/main/assets/components/jre/bin-arm.tar.xz
+          rm -f app_pojavlauncher/src/main/assets/components/jre/bin-x86.tar.xz
+          rm -f app_pojavlauncher/src/main/assets/components/jre/bin-x86_64.tar.xz
+          ls -la app_pojavlauncher/src/main/assets/components/jre/ || true
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           validate-wrappers: false
@@ -45,6 +54,7 @@ jobs:
         run: |
           gradle :app_pojavlauncher:assembleDebug
           mv app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk out/nexa-debug.apk
+          ls -la out/
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
