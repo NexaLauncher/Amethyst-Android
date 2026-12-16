@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nexa_menu_mods">Mody</string>
+    <string name="nexa_menu_packs">Paczki tekstur</string>
+    <string name="nexa_menu_accessories">Akcesoria (wkrótce)</string>
+    <string name="nexa_accessories_soon">Akcesoria wymagają osobnego serwera i moda do gry. Ta funkcja jest w przygotowaniu.</string>
+    <string name="nexa_hint_search_mods">Szukaj modów na Modrinth</string>
+    <string name="nexa_hint_search_packs">Szukaj paczek tekstur na Modrinth</string>
+    <string name="nexa_search_error">Nie udało się połączyć z Modrinth</string>
+    <string name="nexa_search_no_result">Brak wyników dla tej wersji gry</string>
+    <string name="nexa_installed_button">Pobrane</string>
+    <string name="nexa_context_format">Instalacja: %1$s · wersja gry: %2$s · ładowarka: %3$s</string>
+    <string name="nexa_need_loader">Ta instalacja nie ma ładowarki modów. Zainstaluj Fabric (Utwórz profil, potem Fabric), żeby mody działały.</string>
+    <string name="nexa_pick_version">Wybierz wersję gry w filtrze (ikona lejka), żeby zobaczyć zgodne wyniki.</string>
+    <string name="nexa_install_failed">Nie udało się pobrać pliku</string>
+    <string name="nexa_installed_toast">Zainstalowano: %1$s (plików: %2$d)</string>
+    <string name="nexa_installed_title_mods">Pobrane mody</string>
+    <string name="nexa_installed_title_packs">Pobrane paczki tekstur</string>
+    <string name="nexa_installed_empty">Nic tu jeszcze nie ma dla tej wersji gry.</string>
+    <string name="nexa_delete_title">Usunąć?</string>
+    <string name="nexa_delete_message">Plik zostanie usunięty z tej wersji gry.</string>
+    <string name="nexa_toggle_error">Nie udało się zmienić pliku</string>
+</resources>

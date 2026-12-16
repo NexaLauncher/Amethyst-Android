@@ -55,6 +55,13 @@ public class MainMenuFragment extends Fragment {
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
 
+        view.findViewById(R.id.nexa_mods_button).setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                ContentSearchFragment.class, ContentSearchFragment.TAG, ContentSearchFragment.args("mod")));
+        view.findViewById(R.id.nexa_packs_button).setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                ContentSearchFragment.class, ContentSearchFragment.TAG, ContentSearchFragment.args("resourcepack")));
+        view.findViewById(R.id.nexa_accessories_button).setOnClickListener(v ->
+                Toast.makeText(requireContext(), R.string.nexa_accessories_soon, Toast.LENGTH_LONG).show());
+
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);

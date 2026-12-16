@@ -84,6 +84,30 @@
 				android:drawableStart="@drawable/ic_folder"
 				android:text="@string/mcl_button_open_directory"
 				app:layout_constraintTop_toBottomOf="@id/share_logs_button" />
+
+			<com.kdt.mcgui.LauncherMenuButton
+				android:id="@+id/nexa_mods_button"
+				style="@style/LauncherMenuButton.Universal"
+				android:layout_width="match_parent"
+				android:drawableStart="@android:drawable/ic_menu_manage"
+				android:text="@string/nexa_menu_mods"
+				app:layout_constraintTop_toBottomOf="@id/share_logs_button" />
+
+			<com.kdt.mcgui.LauncherMenuButton
+				android:id="@+id/nexa_packs_button"
+				style="@style/LauncherMenuButton.Universal"
+				android:layout_width="match_parent"
+				android:drawableStart="@android:drawable/ic_menu_gallery"
+				android:text="@string/nexa_menu_packs"
+				app:layout_constraintTop_toBottomOf="@id/nexa_mods_button" />
+
+			<com.kdt.mcgui.LauncherMenuButton
+				android:id="@+id/nexa_accessories_button"
+				style="@style/LauncherMenuButton.Universal"
+				android:layout_width="match_parent"
+				android:drawableStart="@android:drawable/ic_menu_myplaces"
+				android:text="@string/nexa_menu_accessories"
+				app:layout_constraintTop_toBottomOf="@id/nexa_packs_button" />
 		</androidx.constraintlayout.widget.ConstraintLayout>
 	</ScrollView>
 

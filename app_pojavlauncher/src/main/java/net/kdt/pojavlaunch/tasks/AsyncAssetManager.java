@@ -74,10 +74,15 @@ public class AsyncAssetManager {
                 // controlmap till rewrite anyway so this is fiiine.
                 try (InputStream is = ctx.getAssets().open("default.json")) {
                     String assetSha1 = new String(org.apache.commons.codec.binary.Hex.encodeHex(org.apache.commons.codec.digest.DigestUtils.sha1(is)));
-                    if (!Tools.compareSHA1(new File(Tools.CTRLDEF_FILE), assetSha1)) {
-                        Tools.copyAssetFile(ctx, "default.json", Tools.CTRLMAP_PATH, "new_default.json" , false);
-                    } else if (!new File(Tools.CTRLMAP_PATH+"/new_default.json").exists())
-                    Tools.copyAssetFile(ctx, "default.json", Tools.CTRLMAP_PATH, false);
+                    File nexaMarker = new File(Tools.DIR_DATA, "nexa_default_sha.txt");
+                    String nexaApplied = nexaMarker.exists() ? Tools.read(nexaMarker.getAbsolutePath()).trim() : "";
+                    if (!assetSha1.equals(nexaApplied) || !new File(Tools.CTRLDEF_FILE).exists()) {
+                        // Nexa: nowy domyślny układ sterowania po aktualizacji aplikacji
+                        Tools.copyAssetFile(ctx, "default.json", Tools.CTRLMAP_PATH, "default.json", true);
+                        try (java.io.FileWriter nexaWriter = new java.io.FileWriter(nexaMarker)) {
+                            nexaWriter.write(assetSha1);
+                        }
+                    }
                 }
 
                 Tools.copyAssetFile(ctx, "launcher_profiles.json", Tools.DIR_GAME_NEW, false);
