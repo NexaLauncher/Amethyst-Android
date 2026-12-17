@@ -40,6 +40,7 @@ public class ContentSearchFragment extends Fragment implements ModItemAdapter.Se
 
     public static final String TAG = "ContentSearchFragment";
     private static final String ARG_KIND = "kind";
+    private static final String ARG_QUERY = "query";
 
     private View mOverlay;
     private float mOverlayTopCache;
@@ -64,6 +65,7 @@ public class ContentSearchFragment extends Fragment implements ModItemAdapter.Se
     private String mProfileName = "";
     private String mMcVersion;
     private String mLoader = "vanilla";
+    private String mInitialQuery;
 
     private final SearchFilters mSearchFilters;
 
@@ -74,8 +76,14 @@ public class ContentSearchFragment extends Fragment implements ModItemAdapter.Se
     }
 
     public static Bundle args(String kind) {
+        return args(kind, null);
+    }
+
+    /** Ekran z od razu wpisanym zapytaniem (np. "Cosmetica" dla akcesoriów). */
+    public static Bundle args(String kind, @Nullable String query) {
         Bundle bundle = new Bundle();
         bundle.putString(ARG_KIND, kind);
+        if (query != null) bundle.putString(ARG_QUERY, query);
         return bundle;
     }
 
@@ -83,7 +91,10 @@ public class ContentSearchFragment extends Fragment implements ModItemAdapter.Se
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         Bundle arguments = getArguments();
-        if (arguments != null) mKind = arguments.getString(ARG_KIND, ContentStore.KIND_MOD);
+        if (arguments != null) {
+            mKind = arguments.getString(ARG_KIND, ContentStore.KIND_MOD);
+            mInitialQuery = arguments.getString(ARG_QUERY, null);
+        }
 
         LauncherProfiles.load();
         MinecraftProfile profile = LauncherProfiles.getCurrentProfile();
@@ -151,7 +162,12 @@ public class ContentSearchFragment extends Fragment implements ModItemAdapter.Se
             Toast.makeText(requireContext(), R.string.nexa_pick_version, Toast.LENGTH_LONG).show();
         }
 
-        searchMods(null);
+        if (mInitialQuery != null && !mInitialQuery.isEmpty()) {
+            mSearchEditText.setText(mInitialQuery);
+            searchMods(mInitialQuery);
+        } else {
+            searchMods(null);
+        }
     }
 
     @Override

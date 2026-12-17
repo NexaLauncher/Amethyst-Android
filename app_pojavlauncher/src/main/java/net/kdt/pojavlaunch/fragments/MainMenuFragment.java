@@ -59,8 +59,8 @@ public class MainMenuFragment extends Fragment {
                 ContentSearchFragment.class, ContentSearchFragment.TAG, ContentSearchFragment.args("mod")));
         view.findViewById(R.id.nexa_packs_button).setOnClickListener(v -> Tools.swapFragment(requireActivity(),
                 ContentSearchFragment.class, ContentSearchFragment.TAG, ContentSearchFragment.args("resourcepack")));
-        view.findViewById(R.id.nexa_accessories_button).setOnClickListener(v ->
-                Toast.makeText(requireContext(), R.string.nexa_accessories_soon, Toast.LENGTH_LONG).show());
+        view.findViewById(R.id.nexa_accessories_button).setOnClickListener(v -> Tools.swapFragment(requireActivity(),
+                ContentSearchFragment.class, ContentSearchFragment.TAG, ContentSearchFragment.args("mod", "Cosmetica")));
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);

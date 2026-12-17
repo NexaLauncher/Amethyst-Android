@@ -2,7 +2,7 @@
 <resources>
     <string name="nexa_menu_mods">Mody</string>
     <string name="nexa_menu_packs">Paczki tekstur</string>
-    <string name="nexa_menu_accessories">Akcesoria (wkrótce)</string>
+    <string name="nexa_menu_accessories">Akcesoria</string>
     <string name="nexa_accessories_soon">Akcesoria wymagają osobnego serwera i moda do gry. Ta funkcja jest w przygotowaniu.</string>
     <string name="nexa_hint_search_mods">Szukaj modów na Modrinth</string>
     <string name="nexa_hint_search_packs">Szukaj paczek tekstur na Modrinth</string>
